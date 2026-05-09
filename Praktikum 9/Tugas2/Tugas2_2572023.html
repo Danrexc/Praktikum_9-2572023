@@ -1,0 +1,84 @@
+<!-- 2572023 - Daniel Arya Kristantara -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - 2572023</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Matematika</h1>
+        <p>
+            Klik tombol di bawah untuk mulai mengerjakan soal matematika acak.
+            Ketik "exit" atau tekan Cancel untuk berhenti.
+        </p>
+        <button onclick="mulaiQuiz()">Mulai Quiz</button>
+        <h2 id="result"></h2>
+        <p id="datetime"></p>
+    </div>
+    <footer>
+        <p>2572023 - Daniel Arya Kristantara</p>
+    </footer>
+    <script>
+        function mulaiQuiz() {
+            const operasi = ["+", "-", "*"];
+            let skor = 0;
+            let jumlahSoal = 0;
+            while (true) {
+                let angka1 = Math.floor(Math.random() * 20) + 1;
+                let angka2 = Math.floor(Math.random() * 20) + 1;
+                let randomOperasi =
+                    operasi[Math.floor(Math.random() * operasi.length)];
+                let jawabanBenar;
+                if (randomOperasi == "+") {
+                    jawabanBenar = angka1 + angka2;
+                }
+                else if (randomOperasi == "-") {
+                    jawabanBenar = angka1 - angka2;
+                }
+                else {
+                    jawabanBenar = angka1 * angka2;
+                }
+                let jawabanUser = prompt(
+                    "Berapa hasil dari " +
+                    angka1 +
+                    " " +
+                    randomOperasi +
+                    " " +
+                    angka2 +
+                    " ?"
+                );
+                if (jawabanUser == null ||
+                    jawabanUser.toLowerCase() == "exit") {
+                    break;
+                }
+                jawabanUser = parseFloat(jawabanUser);
+                jumlahSoal++
+                ;
+                if (Math.abs(jawabanUser - jawabanBenar) < 0.01) {
+                    alert("Benar!");
+                    skor++;
+                }
+                else {
+                    alert(
+                        "Salah! Jawaban yang benar adalah " +
+                        jawabanBenar
+                    );
+                }
+            }
+            let tampilHasil = confirm(
+                "Quiz selesai! Apakah ingin menampilkan hasil?"
+            );
+            if (tampilHasil) {
+                document.getElementById("result").textContent =
+                    "Skor Akhir : " + skor + " / " + jumlahSoal;
+                document.getElementById("datetime").textContent =
+                    "Selesai pada : " +
+                    new Date().toLocaleString();
+            }
+        }
+    </script>
+</body>
+</html>

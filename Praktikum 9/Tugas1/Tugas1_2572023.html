@@ -1,0 +1,95 @@
+<!--2572023 - Daniel Arya Kristantara-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - 2572023</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main">
+        <div id="tanganKiri"></div>
+        <p id="score">0-0</p>
+        <div id="tanganKanan"></div>
+    </div>
+    <div class ="batuGuntingKertas">
+        <button onclick="batu()">&#x1faa8;</button>
+        <button onclick="gunting()">&#x2702;</button>
+        <button onclick="kertas()">&#x1F4C4;</button>
+    </div>
+    <div class ="hasil">
+        <p id="kondisi"></p>
+    </div>
+    <script>
+        var player = 0;
+        var bot = 0;     
+        function bot() {
+            bot = (Math.floor(Math.random() * 3)+1);
+            if(bot==1){
+                document.getElementById("tanganKanan").innerHTML='<img src="batu.jpg" alt="">'
+            }
+            else if(bot==2){
+                document.getElementById("tanganKanan").innerHTML='<img src="gunting.jpg" alt="">'
+            }
+            else if(bot==3){
+                document.getElementById("tanganKanan").innerHTML='<img src="kertas.jpg" alt="">'
+            }
+        
+        }
+        function logic() {
+            if(player==bot){
+                document.write("Draw");
+            }
+            else {
+                if(player==1){
+                    if(bot==2){
+                        document.write("Lose")
+                        document.getElementById("tangankiri").innerHTML='<img src="gunting.jpg" alt="">'
+                    }
+                    if(bot==3){
+                        document.write("Win")
+                        document.getElementById("tangankiri").innerHTML='<img src="kertas.jpg" alt="">'
+                    }
+                }
+                if(player==2){
+                    if(bot==1){
+                        document.write("Lose")
+                        document.getElementById("tangankiri").innerHTML='<img src="batu.jpg" alt="">'
+                    }
+                    if(bot=3){
+                        document.write("Win")
+                        document.getElementById("tangankiri").innerHTML='<img src="kertas.jpg" alt="">'
+                    }
+                }
+                if(player==3){
+                    if(bot==1){
+                        document.write("Win")
+                        document.getElementById("tangankiri").innerHTML='<img src="batu.jpg" alt="">'
+                    }
+                    if(bot==2){
+                        document.write("Lose")
+                        document.getElementById("tangankiri").innerHTML='<img src="gunting.jpg" alt="">'
+                    }
+                }
+            }
+        }
+        function batu() {
+            player = 1
+            document.getElementById("tangankiri").innerHTML='<img src="batu.jpg" alt="">'
+            bot()
+        }
+        function gunting() {
+            player = 2
+            document.getElementById("tangankiri").innerHTML='<img src="gunting.jpg" alt="">'
+            bot()        
+        }
+        function kertas() {
+            player = 3
+            document.getElementById("tangankiri").innerHTML='<img src="kertas.jpg" alt="">'
+            bot()
+        }
+
+    </script>
+</body>
+</html>
